@@ -47,8 +47,9 @@ WHERE {
   VALUES ?variant { <{{variant}}> }
 
   GRAPH <http://togovar.org/variant/annotation/ensembl> {
-    ?variant tgvo:hasConsequence/tgvo:gene ?gene ;
-      tgvo:hasConsequence/tgvo:hgnc ?hgnc .
+    ?variant tgvo:hasConsequence ?consequence .
+    ?consequence tgvo:gene ?gene ;
+      tgvo:hgnc ?hgnc .
     FILTER STRSTARTS(STR(?gene), "http://rdf.ebi.ac.uk/resource/ensembl/ENSG")
   }
 
